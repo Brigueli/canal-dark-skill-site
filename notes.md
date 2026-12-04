@@ -16,8 +16,10 @@ Vitrine da skill Canal Dark no YouTube. Site estático, uma página só.
   botão "Falar no WhatsApp".
 - Skill na versão 2.5.0: 9 nichos novos, trilha filmagem própria, comando
   `$teste-produto`, 30 estilos de nome, 327 ideias, 70 canais de referência.
-- Arquivos do site: `index.html` (101.957 bytes), `assets/voz/` (26 amostras
-  neutras, voz-01 a voz-26), `assets/media-generation-hero-dark-studio-*.webp`.
+- Arquivos do site: `index.html` (66.415 bytes), `assets/voz/` (26 amostras
+  neutras, voz-01 a voz-26), `assets/media-generation-hero-criacao-canal-*.webp`
+  (hero atual), `assets/media-generation-hero-dark-studio-*.webp` (hero antigo,
+  sem uso).
 
 ## Histórico
 
@@ -34,6 +36,12 @@ Vitrine da skill Canal Dark no YouTube. Site estático, uma página só.
   detalhes.
 - **04/12/2026 19h43:** `claude.md` e `notes.md` criados, para continuar o
   projeto do site no Claude.
+- **04/12/2026 20h:** redesign completo — tema claro profissional (papel #FAF7F1,
+  tinta #1C1A17, azul #1D4ED8), zero "dark" no texto visível (a skill agora é
+  geral, para qualquer nicho), conteúdo completo da v2.5.0 (30 estilos, 6 trilhas,
+  60 comandos, 15 scripts, 327 ideias, 70 canais, 26 vozes), hero novo claro
+  (`media-generation-hero-criacao-canal-*.webp`), correção do total de comandos
+  (50 → 60, com o grupo de atalhos antigos).
 
 ## Decisões registradas
 

@@ -33,16 +33,23 @@ Não vende nada aqui dentro.
 ## Design
 
 - Títulos: Fraunces (serifa editorial). Texto: Inter. Rótulos: JetBrains Mono.
-- Fundo quase preto `#0D0D0F`. Cantos retos (6 px). Bordas finas.
-- Laranja `#FF5C1A` só em detalhes. Não voltar para a cara de IA genérica
-  (gradiente roxo, cantos redondos, tudo colorido).
+- Tema claro e profissional: fundo papel `#FAF7F1`, texto tinta `#1C1A17`, uma só
+  cor de destaque azul `#1D4ED8`. Cards brancos, cantos de 10–12 px, bordas finas.
+- Nada de fundo quase preto, nada de laranja dominante, nada de gradiente ou
+  sombra pesada. Não voltar para a cara de IA genérica.
 - Amostras de voz: os 26 players continuam funcionando. Não trocar os arquivos
   de áudio nem os caminhos `assets/voz/`.
+- Hero: `assets/media-generation-hero-criacao-canal-*.webp` (mesa clara com
+  câmera, laptop, microfone e planta). O hero antigo (`*-dark-studio-*.webp`)
+  não é mais usado.
 
 ## Regras duras
 
 - **O site NUNCA fala de preço.** Não há valor, botão de compra nem "R$20" em
   lugar nenhum. Só "Falar no WhatsApp", com mensagem neutra.
+- **Nenhuma palavra "dark" no texto visível do site.** A skill é geral, para
+  qualquer nicho e qualquer formato. Nada no site pode dizer que ela só serve
+  para um nicho, um formato ou para canal dark.
 - **WhatsApp:** 11 998071503 (`wa.me/5511998071503`). É o único contato do site.
   Não trocar o número sem o dono pedir.
 - Não prometer o que a skill não faz. Não inventar número de canais, de vídeos
