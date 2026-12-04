@@ -41,7 +41,15 @@ Vitrine da skill Canal Dark no YouTube. Site estático, uma página só.
   geral, para qualquer nicho), conteúdo completo da v2.5.0 (30 estilos, 6 trilhas,
   60 comandos, 15 scripts, 327 ideias, 70 canais, 26 vozes), hero novo claro
   (`media-generation-hero-criacao-canal-*.webp`), correção do total de comandos
-  (50 → 60, com o grupo de atalhos antigos).
+  (50 → 60, com o grupo de atalhos antigos). Hero corrigido no repo 20h21
+  (commit 9e112ba, upload via browser — o arquivo subido por
+  create_or_update_file estava corrompido com base64).
+- **04/12/2026 20h21:** plataformas corrigidas no site — a skill não é só de
+  YouTube: YouTube longo, YouTube Shorts, TikTok, Instagram e Threads (título,
+  meta, marca do topo, hero, rodapé e mensagem do WhatsApp). **Pendente:** a
+  skill em si (v2.5.0) só lista TikTok, YouTube longo e YouTube Shorts como
+  opções na entrevista — Instagram e Threads ainda não têm passos próprios
+  na skill.
 
 ## Decisões registradas
 
