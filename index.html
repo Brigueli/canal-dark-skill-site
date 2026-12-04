@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Canal Dark Skill: a skill que cria e opera um canal dark completo no YouTube, Shorts e TikTok — 43 comandos, 300 ideias, 26 vozes, 4 trilhas de animação e monetização sem armadilhas." />
+    <link rel="icon" href="data:," />
+    <title>Canal Dark Skill — crie um canal sem rosto, do zero ao vídeo publicado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#0A1424; --bg2:#0D1B31; --panel:#12233F; --panel2:#1A305A; --panel3:#21396A;
+        --ink:#F3F6FB; --muted:#A7B7D1; --faint:#7E92B4;
+        --line:rgba(167,183,209,.16); --line2:rgba(167,183,209,.28);
+        --accent:#FF7A1A; --accent2:#FFB03A; --yellow:#FFD23F; --green:#3ED598; --red:#FF6B6B;
+        --accent-ink:#1A0E02;
+        --shadow:0 24px 60px rgba(2,6,16,.55);
+        --r-lg:22px; --r-md:14px; --r-sm:9px;
+        --nav-bg:rgba(10,20,36,.82);
+      }
+      @media (prefers-color-scheme: light){
+        :root{
+          --bg:#EDF1F8; --bg2:#E3EAF4; --panel:#FFFFFF; --panel2:#F2F6FC; --panel3:#E8EFF9;
+          --ink:#12233F; --muted:#44597A; --faint:#687FA3;
+          --line:rgba(18,35,63,.12); --line2:rgba(18,35,63,.24);
+          --shadow:0 24px 50px rgba(18,35,63,.14);
+          --nav-bg:rgba(237,241,248,.85);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:"Sora",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+      ::selection{background:var(--accent);color:#fff}
+      a{color:inherit}
+      /* sem retângulo azul ao clicar ou tocar */
+      *{-webkit-tap-highlight-color:transparent}
+      :focus{outline:none}
+      a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+      .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+      section{padding:92px 0}
+      h1,h2,h3{line-height:1.12;margin:0;font-weight:800;letter-spacing:-.01em}
+      h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-bottom:14px}
+      h3{font-size:1.12rem}
+      p{margin:0}
+      .lead{color:var(--muted);font-size:1.06rem;max-width:66ch}
+      .sec-head{max-width:760px;margin-bottom:42px}
+      .tag{display:inline-flex;align-items:center;gap:8px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line2);border-radius:99px;padding:6px 14px;margin-bottom:18px;background:var(--panel)}
+      .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+      code,.mono{font-family:"IBM Plex Mono",monospace}
+      /* ---------- nav ---------- */
+      nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+      .nav-in{display:flex;align-items:center;gap:26px;height:62px}
+      .brand{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+      .brand .dot{width:30px;height:30px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#fff;flex:none}
+      .brand .dot svg{width:16px;height:16px}
+      .nav-links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+      .nav-links::-webkit-scrollbar{display:none}
+      .nav-links a{text-decoration:none;font-size:.86rem;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:8px;white-space:nowrap;transition:color .2s,background .2s}
+      .nav-links a:hover{color:var(--ink);background:var(--panel2)}
+      /* ---------- hero ---------- */
+      .hero{padding:70px 0 84px;position:relative;background:var(--bg);border-bottom:1px solid var(--line)}
+      .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+      .hero h1{font-size:clamp(2.3rem,5.2vw,3.9rem);margin-bottom:20px}
+      .hero h1 .hl{color:var(--accent);white-space:nowrap}
+      .hero .lead{margin-bottom:30px}
+      .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+      .btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:14px 24px;font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .18s,border-color .18s}
+      .btn-primary{background:var(--accent);color:#fff}
+      .btn-primary:hover{background:#E85D04}
+      .btn-ghost{background:var(--panel);color:var(--ink);border-color:var(--line2)}
+      .btn-ghost:hover{border-color:var(--accent)}
+      .hero-img{position:relative}
+      .hero-img img{width:100%;height:auto;display:block;border-radius:var(--r-lg);box-shadow:var(--shadow);border:1px solid var(--line2)}
+      .hero-img .float-chip{position:absolute;display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:10px 14px;font-size:.8rem;font-weight:700}
+      .float-chip .n{font-family:"IBM Plex Mono",monospace;color:var(--accent)}
+      .chip-a{top:-16px;left:-14px}
+      .chip-b{bottom:-16px;right:-10px}
+      /* terminal */
+      .terminal{background:#0A1120;border:1px solid #26395C;border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow);max-width:560px}
+      .term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#0E1930;border-bottom:1px solid #1E2F4E}
+      .term-bar i{width:11px;height:11px;border-radius:50%;display:block}
+      .term-bar .t{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:#7E92B4}
+      .term-body{padding:18px 18px 20px;font-family:"IBM Plex Mono",monospace;font-size:.86rem;line-height:1.75;color:#C9D6EA;min-height:118px}
+      .term-body .prompt{color:var(--accent2)}
+      .term-body .ok{color:var(--green)}
+      .term-body .dim{color:#7E92B4}
+      .caret{display:inline-block;width:8px;height:1.05em;background:var(--accent);vertical-align:text-bottom;animation:blink 1s steps(1) infinite;margin-left:2px}
+      @keyframes blink{50%{opacity:0}}
+      /* stats */
+      .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:64px}
+      .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 16px;text-align:center;transition:border-color .25s}
+      .stat:hover{border-color:var(--line2)}
+      .stat b{display:block;font-size:1.9rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+      .stat span{font-size:.78rem;color:var(--muted);font-weight:600}
+      /* ---------- generic cards ---------- */
+      .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;transition:border-color .25s}
+      .card:hover{border-color:var(--line2)}
+      .card .ic{width:46px;height:46px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;color:var(--muted);margin-bottom:16px}
+      .card .ic svg{width:23px;height:23px}
+      .card p{color:var(--muted);font-size:.94rem;margin-top:8px}
+      /* rule $ */
+      .rule-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      .rule-box{border-radius:var(--r-lg);padding:26px;border:1px solid var(--line)}
+      .rule-box.good{background:rgba(62,213,152,.07);border-color:rgba(62,213,152,.35)}
+      .rule-box.bad{background:rgba(255,107,107,.06);border-color:rgba(255,107,107,.3)}
+      .rule-box h3{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+      .rule-box ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+      .rule-box li{font-family:"IBM Plex Mono",monospace;font-size:.88rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+      .rule-box.good li{border-left:3px solid var(--green)}
+      .rule-box.bad li{border-left:3px solid var(--red);color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(255,107,107,.6)}
+      /* ---------- pipeline ---------- */
+      .pipe-steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+      .pipe-btn{flex:1 1 118px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:12px;padding:14px 10px;font-family:inherit;font-weight:700;font-size:.84rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .22s;position:relative}
+      .pipe-btn .num{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--faint)}
+      .pipe-btn:hover{border-color:var(--accent);color:var(--ink)}
+      .pipe-btn.active{background:var(--panel2);color:var(--ink);border-color:var(--accent)}
+      .pipe-btn.active .num{color:var(--accent2)}
+      .pipe-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px;display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:start}
+      .pipe-panel h3{font-size:1.35rem;margin-bottom:10px}
+      .pipe-panel p{color:var(--muted)}
+      .pipe-facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+      .pipe-facts li{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 15px;font-size:.9rem;display:flex;gap:10px;align-items:flex-start}
+      .pipe-facts li svg{width:17px;height:17px;color:var(--green);flex:none;margin-top:3px}
+      .pipe-nav{display:flex;gap:10px;margin-top:20px}
+      .mini-btn{border:1px solid var(--line2);background:var(--panel2);color:var(--ink);border-radius:10px;padding:10px 18px;font-family:inherit;font-weight:700;font-size:.86rem;cursor:pointer;transition:all .2s}
+      .mini-btn:hover{border-color:var(--accent)}
+      .mini-btn:disabled{opacity:.35;cursor:default;transform:none}
+      /* ---------- comandos ---------- */
+      #comandos{background:var(--bg2)}
+      .cmd-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+      .cmd-search{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:0 16px}
+      .cmd-search svg{width:18px;height:18px;color:var(--faint);flex:none}
+      .cmd-search input{flex:1;background:none;border:none;outline:none;color:var(--ink);font-family:inherit;font-size:.95rem;padding:14px 0;min-width:0}
+      .cmd-search input::placeholder{color:var(--faint)}
+      .chips{display:flex;gap:8px;flex-wrap:wrap}
+      .chip{border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:99px;padding:9px 16px;font-family:inherit;font-weight:600;font-size:.82rem;cursor:pointer;transition:all .2s}
+      .chip:hover{color:var(--ink);border-color:var(--accent)}
+      .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+      .cmd-layout{display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:start}
+      .cmd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+      .cmd-btn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:15px 10px;font-family:"IBM Plex Mono",monospace;font-size:.86rem;font-weight:600;color:var(--ink);cursor:pointer;transition:all .18s;text-align:center;position:relative}
+      .cmd-btn small{display:block;font-family:"Sora",sans-serif;font-weight:500;font-size:.68rem;color:var(--faint);margin-top:5px;line-height:1.35}
+      .cmd-btn:hover{border-color:var(--accent)}
+      .cmd-btn.active{border-color:var(--accent);background:var(--panel2);box-shadow:0 0 0 1px var(--accent)}
+      .cmd-btn.hide{display:none}
+      .cmd-detail{position:sticky;top:82px;background:var(--panel);border:1px solid var(--accent);border-radius:var(--r-lg);padding:28px;box-shadow:var(--shadow)}
+      .cmd-detail .cmd-name{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:600;color:var(--accent);margin-bottom:4px;word-break:break-all}
+      .cmd-detail .cmd-cat{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+      .cmd-detail p{color:var(--muted);font-size:.95rem}
+      .cmd-detail .lbl{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:20px 0 8px}
+      .cmd-ex{display:flex;align-items:center;gap:10px;background:#0A1120;border:1px solid #26395C;border-radius:10px;padding:12px 14px}
+      .cmd-ex code{color:#FFD9AE;font-size:.84rem;flex:1;word-break:break-word}
+      .copy-btn{flex:none;border:1px solid #2C456E;background:#12233F;color:#C9D6EA;border-radius:8px;padding:7px 12px;font-family:inherit;font-size:.76rem;font-weight:700;cursor:pointer;transition:all .2s}
+      .copy-btn:hover{border-color:var(--accent);color:#fff}
+      .copy-btn.done{background:var(--green);border-color:var(--green);color:#06281B}
+      .cmd-empty{grid-column:1/-1;text-align:center;color:var(--faint);padding:34px 10px;border:1px dashed var(--line2);border-radius:12px}
+      /* ---------- vozes ---------- */
+      .voice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+      .voice{display:flex;gap:16px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;transition:border-color .25s}
+      .voice:hover{border-color:var(--line2)}
+      .voice.playing{border-color:var(--accent)}
+      .play-btn{flex:none;width:52px;height:52px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .18s}
+      .play-btn:hover{background:#E85D04}
+      .play-btn svg{width:20px;height:20px}
+      .voice h3{font-size:1rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .voice .vn{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--faint)}
+      .voice p{color:var(--muted);font-size:.88rem;margin-top:5px}
+      .voice .meta{font-size:.78rem;color:var(--faint);margin-top:7px}
+      .voice .meta b{color:var(--accent2);font-weight:600}
+      .eq{display:none;align-items:flex-end;gap:2.5px;height:16px;margin-left:2px}
+      .voice.playing .eq{display:inline-flex}
+      .eq i{width:3.5px;background:var(--accent);border-radius:2px;animation:eq 0.7s ease-in-out infinite}
+      .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
+      @keyframes eq{0%,100%{height:5px}50%{height:16px}}
+      /* ---------- trilhas ---------- */
+      .track-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+      .track-tab{border:1px solid var(--line2);background:var(--panel);border-radius:var(--r-md);padding:20px 18px;cursor:pointer;font-family:inherit;text-align:left;color:var(--ink);transition:all .22s}
+      .track-tab .tt-k{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+      .track-tab h3{margin:7px 0 5px;font-size:1.02rem}
+      .track-tab p{font-size:.82rem;color:var(--muted)}
+      .track-tab:hover{border-color:var(--accent)}
+      .track-tab.active{border-color:var(--accent);background:var(--panel2);box-shadow:0 0 0 1px var(--accent)}
+      .track-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px}
+      .track-panel h3{font-size:1.3rem;margin-bottom:10px}
+      .track-panel>p{color:var(--muted);max-width:70ch}
+      .spec-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+      .spec{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+      .spec span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+      .spec b{font-size:.95rem}
+      /* ---------- nichos ---------- */
+      #nichos{background:var(--bg2)}
+      .niche-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:20px}
+      .niche-btn{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:16px 14px;font-family:inherit;font-weight:700;font-size:.9rem;color:var(--ink);cursor:pointer;text-align:left;transition:all .2s;display:flex;flex-direction:column;gap:4px}
+      .niche-btn span{font-size:.74rem;font-weight:500;color:var(--faint)}
+      .niche-btn:hover{border-color:var(--accent)}
+      .niche-btn.active{border-color:var(--accent);background:var(--panel2);box-shadow:0 0 0 1px var(--accent)}
+      .niche-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+      .niche-panel .np-wide{grid-column:1/-1}
+      .niche-panel .np span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+      .niche-panel .np b{font-size:1.02rem;line-height:1.45;display:block}
+      .niche-panel .np p{color:var(--muted);font-size:.9rem}
+      /* ---------- biblioteca ---------- */
+      .lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+      .lib-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;position:relative;overflow:hidden}
+      .lib-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--accent)}
+      .lib-card b.num{display:block;font-size:2.3rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+      .lib-card h3{margin:4px 0 8px;color:var(--ink)}
+      .lib-card p{color:var(--muted);font-size:.92rem}
+      /* ---------- qualidade / karaoke ---------- */
+      .karaoke{background:#0A1120;border:1px solid #26395C;border-radius:var(--r-lg);padding:34px;text-align:center;margin-bottom:20px}
+      .karaoke .k-line{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:700;color:#fff;line-height:1.5}
+      .karaoke .k-line .w{transition:color .15s}
+      .karaoke .k-line .w.on{color:var(--yellow)}
+      .karaoke .k-sub{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:#7E92B4;letter-spacing:.08em}
+      /* ---------- monetização ---------- */
+      .money-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      .money{border-radius:var(--r-lg);padding:28px;border:1px solid var(--line);background:var(--panel)}
+      .money h3{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+      .money ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+      .money li{display:flex;gap:11px;font-size:.93rem;color:var(--muted);align-items:flex-start}
+      .money li svg{width:19px;height:19px;flex:none;margin-top:2px}
+      .money.yes li svg{color:var(--green)} .money.no li svg{color:var(--red)}
+      .money li b{color:var(--ink)}
+      /* ---------- faq ---------- */
+      .faq{max-width:820px}
+      .faq-item{border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);margin-bottom:10px;overflow:hidden}
+      .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;background:none;border:none;color:var(--ink);font-family:inherit;font-weight:700;font-size:.98rem;text-align:left;padding:19px 22px;cursor:pointer}
+      .faq-q .arr{flex:none;width:26px;height:26px;border-radius:8px;background:var(--panel3);display:grid;place-items:center;transition:transform .3s;color:var(--accent)}
+      .faq-q .arr svg{width:14px;height:14px}
+      .faq-item.open .faq-q .arr{transform:rotate(180deg)}
+      .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+      .faq-a p{padding:0 22px 20px;color:var(--muted);font-size:.93rem}
+      .faq-a code{color:var(--accent2)}
+      /* ---------- install / cta ---------- */
+      .install{background:var(--panel2);border:1px solid var(--line2);border-radius:26px;padding:48px;text-align:center;position:relative;overflow:hidden}
+      .install h2{margin-bottom:12px}
+      .install .lead{margin:0 auto 26px}
+      .install-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left;margin:0 auto 30px;max-width:860px;position:relative}
+      .install-steps .st{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:20px}
+      .install-steps .st b{display:block;margin-bottom:6px}
+      .install-steps .st .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:.75rem}
+      .install-steps .st p{color:var(--muted);font-size:.88rem}
+      .install-steps .st code{color:var(--accent2);font-size:.82rem;word-break:break-all}
+      footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--faint);font-size:.85rem}
+      .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+      footer a{color:var(--muted);font-weight:600;text-decoration:none}
+      footer a:hover{color:var(--accent)}
+      /* reveal — conteúdo visível de imediato, sem animação de entrada */
+      .rv{opacity:1}
+      /* responsive */
+      @media (max-width:1020px){
+        .stats{grid-template-columns:repeat(3,1fr)}
+        .cmd-layout{grid-template-columns:1fr}
+        .cmd-detail{position:static}
+        .track-tabs{grid-template-columns:repeat(2,1fr)}
+        .lib-grid{grid-template-columns:repeat(2,1fr)}
+      }
+      @media (max-width:860px){
+        section{padding:64px 0}
+        .hero-grid{grid-template-columns:1fr}
+        .hero-img{max-width:520px}
+        .grid-3,.grid-2,.rule-grid,.money-grid,.voice-grid{grid-template-columns:1fr}
+        .pipe-panel{grid-template-columns:1fr}
+        .niche-panel{grid-template-columns:1fr}
+        .spec-row{grid-template-columns:1fr}
+        .install{padding:34px 22px}
+        .install-steps{grid-template-columns:1fr}
+        .nav-links a{padding:8px 9px}
+      }
+      @media (max-width:700px){
+        .nav-in{flex-wrap:wrap;height:auto;padding:10px 0 12px;gap:8px 14px}
+        .nav-links{order:2;width:100%;margin-left:0}
+      }
+      @media (max-width:520px){
+        .stats{grid-template-columns:repeat(2,1fr)}
+        .track-tabs{grid-template-columns:1fr}
+        .lib-grid{grid-template-columns:1fr}
+        .chip-a{left:4px}.chip-b{right:4px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+        html{scroll-behavior:auto}
+        .rv{opacity:1;transform:none}
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav-in">
+        <a class="brand" href="#topo">
+          <span class="dot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          Canal Dark <span style="color:var(--accent)">Skill</span>
+        </a>
+        <div class="nav-links">
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#comandos">Comandos</a>
+          <a href="#vozes">Vozes</a>
+          <a href="#trilhas">Trilhas</a>
+          <a href="#nichos">Nichos</a>
+          <a href="#biblioteca">Biblioteca</a>
+          <a href="#monetizacao">Monetização</a>
+          <a href="#faq">FAQ</a>
+          <a href="#acesso">Acesso</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="topo">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <span class="tag">Skill para agentes de IA · YouTube · Shorts · TikTok</span>
+            <h1>Um canal dark completo, <span class="hl">sem aparecer</span> e sem adivinhar nada.</h1>
+            <p class="lead">A <strong>Canal Dark Skill</strong> entrevista você, estuda os concorrentes, escreve o roteiro, anima o vídeo de verdade, narra, legenda, cria título e thumbnail, publica e mede o resultado. Você só aprova cada etapa — tudo com um comando que começa com <code style="color:var(--accent2)">$</code>.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#acesso">Quero a skill — R$20
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#comandos">Explorar os 43 comandos</a>
+            </div>
+            <div class="terminal" aria-label="Demonstração do comando de ativação">
+              <div class="term-bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span class="t">chat com o agente — canal dark skill</span></div>
+              <div class="term-body" id="termBody"></div>
+            </div>
+          </div>
+          <div class="hero-img">
+            <img src="assets/media-generation-hero-dark-studio-0-dd9201f5-df36-4cfd-8e45-c661081360f3.webp" alt="Ilustração de um criador sem rosto em seu estúdio escuro, com botão de play laranja gigante e painéis de roteiro, áudio e crescimento ao redor" width="1920" height="1280" />
+            <div class="float-chip chip-a"><span class="n">300</span> ideias prontas</div>
+            <div class="float-chip chip-b"><span class="n">−14 LUFS</span> áudio no padrão do YouTube</div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat rv"><b data-count="43">0</b><span>comandos com $</span></div>
+          <div class="stat rv rv-d1"><b data-count="300">0</b><span>ideias de vídeo prontas</span></div>
+          <div class="stat rv rv-d2"><b data-count="53">0</b><span>canais dark estudados</span></div>
+          <div class="stat rv"><b data-count="68">0</b><span>livros verificados</span></div>
+          <div class="stat rv rv-d1"><b data-count="21">0</b><span>nichos mapeados</span></div>
+          <div class="stat rv rv-d2"><b data-count="26">0</b><span>estilos de voz</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= O QUE É ================= -->
+    <section id="o-que-e">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">O que é</span>
+          <h2>Um canal dark é um canal sem rosto. Esta skill é a equipe inteira dele.</h2>
+          <p class="lead">Canais dark publicam vídeo sem o criador aparecer: quem segura o público é a voz, o roteiro e a edição. O problema é que fazer isso bem exige pesquisar, escrever, animar, narrar, legendar e medir — toda semana. A skill junta todo esse conhecimento em um sistema só, com regras testadas na prática e 89 erros reais já catalogados para você não repetir.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card rv">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+            <h3>Ela pesquisa antes de opinar</h3>
+            <p>Biblioteca própria com 53 canais dark fichados (17 do Brasil, 36 do mundo), vídeos de referência por nicho e checagem de fatos com fontes. Número de inscrito ou de view nunca é inventado: ou tem fonte e data, ou é marcado como não verificado.</p>
+          </div>
+          <div class="card rv rv-d1">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+            <h3>Ela produz de verdade</h3>
+            <p>Roteiro com estrutura profissional, storyboard cena a cena, animação real em 4 trilhas, narração gerada em uma passada suave, legenda karaokê queimada e montagem com sincronia medida cena por cena — não é um gerador de slideshow.</p>
+          </div>
+          <div class="card rv rv-d2">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+            <h3>Ela mede e corrige</h3>
+            <p>Depois de publicar, ela lê retenção, cliques e tempo de exibição, compara com os benchmarks reais de 2026 e muda uma variável por vez. Erro em vídeo pronto se corrige com <code>$corrigir</code>, sem refazer o vídeo inteiro.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:56px">
+          <div class="sec-head rv" style="margin-bottom:26px">
+            <h2 style="font-size:1.5rem">A regra de ouro: só funciona com <span style="color:var(--accent)">$</span> na frente</h2>
+            <p class="lead">A skill só acorda quando o comando começa com cifrão. Sem o $, a mensagem é tratada como conversa normal e nada é ativado por acidente. É simples, é previsível e nunca dispara sem você querer.</p>
+          </div>
+          <div class="rule-grid">
+            <div class="rule-box good rv">
+              <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3ED598" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Funciona</h3>
+              <ul>
+                <li>$canal-dark</li>
+                <li>$canal-dark quero um vídeo novo</li>
+                <li>$ideias</li>
+                <li>$roteiro sobre mistérios do Brasil</li>
+              </ul>
+            </div>
+            <div class="rule-box bad rv rv-d1">
+              <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg> Não funciona</h3>
+              <ul>
+                <li>/canal-dark</li>
+                <li>canal dark (sem $)</li>
+                <li>quero criar um canal dark</li>
+                <li>me dá ideias de vídeo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMO FUNCIONA ================= -->
+    <section id="como-funciona" style="padding-top:20px">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">Como funciona</span>
+          <h2>Do zero ao vídeo publicado em 9 etapas</h2>
+          <p class="lead">Clique em cada etapa para ver exatamente o que acontece, o que a skill pergunta e o que ela entrega. Nada avança sem a sua aprovação — e o perfil do canal fica salvo, então você nunca responde a mesma pergunta duas vezes.</p>
+        </div>
+        <div class="pipe-steps rv" id="pipeSteps" role="tablist" aria-label="Etapas do processo"></div>
+        <div class="pipe-panel rv" id="pipePanel"></div>
+      </div>
+    </section>
+
+    <!-- ================= COMANDOS ================= -->
+    <section id="comandos">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">Explorador de comandos</span>
+          <h2>43 comandos. Clique em qualquer um e veja o que ele faz.</h2>
+          <p class="lead">Cada comando pula direto para o trabalho, sem refazer a entrevista. Busque pelo nome, filtre pela fase do trabalho e clique para ver a explicação completa e um exemplo real de uso — com botão de copiar para usar na hora.</p>
+        </div>
+        <div class="cmd-tools rv">
+          <label class="cmd-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="cmdSearch" placeholder="Buscar comando… ex.: roteiro, voz, logo" aria-label="Buscar comando" />
+          </label>
+          <div class="chips" id="cmdChips" role="group" aria-label="Filtrar por fase"></div>
+        </div>
+        <div class="cmd-layout">
+          <div class="cmd-grid rv" id="cmdGrid"></div>
+          <aside class="cmd-detail rv" id="cmdDetail" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VOZES ================= -->
+    <section id="vozes">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">As vozes</span>
+          <h2>A voz é a marca do canal dark. Ouça as 26 antes de escolher.</h2>
+          <p class="lead">Nenhum canal dark precisa de rosto — o que ele tem é uma voz reconhecível em 2 segundos. Aperte o play e ouça cada estilo falando a mesma frase de demonstração, <em>“Melhor desenvolvedor é o Brigueli”</em>, com cerca de 5 segundos. Na skill, o comando <code>$voz</code> toca essas amostras e você escolhe ouvindo, não imaginando.</p>
+        </div>
+        <div class="grid-2 rv" style="margin-bottom:22px">
+          <div class="card" style="padding:22px">
+            <h3 style="font-size:1rem">Estilos 1 a 18 — Gerador da skill</h3>
+            <p style="color:var(--muted);font-size:.9rem;margin-top:8px">Vozes do gerador próprio da skill. <strong style="color:var(--ink)">Grátis e ilimitado</strong>: gera quantas narrações quiser, sem cota mensal e sem custo por vídeo. É a origem padrão para produzir em volume.</p>
+          </div>
+          <div class="card" style="padding:22px">
+            <h3 style="font-size:1rem">Estilos 19 a 26 — ElevenLabs</h3>
+            <p style="color:var(--muted);font-size:.9rem;margin-top:8px">Vozes do ElevenLabs no <strong style="color:var(--ink)">plano Free</strong>, modelo eleven_v3, com qualidade alta e naturalidade maior. Limite do plano gratuito: <strong style="color:var(--ink)">10.000 caracteres por mês</strong> — ideal para vídeos curtos, aberturas e canais que priorizam qualidade.</p>
+          </div>
+        </div>
+        <div class="voice-grid" id="voiceGrid"></div>
+        <p class="rv" style="margin-top:20px;color:var(--muted);font-size:.92rem">Não entendeu algum estilo? A skill tem a opção <strong style="color:var(--ink)">“Não entendi”</strong>: ela explica os 26 em linguagem simples, com exemplos do dia a dia, e pergunta de novo. Depois de escolhida, a voz fica fixa no perfil — canal dark não troca de voz no meio da série.</p>
+      </div>
+    </section>
+
+    <!-- ================= TRILHAS ================= -->
+    <section id="trilhas">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">Trilhas visuais</span>
+          <h2>5 jeitos de dar imagem ao vídeo. Um por vídeo, nunca misturados.</h2>
+          <p class="lead">A decisão mais importante da entrevista é a trilha visual: ela muda ferramenta, custo, tempo e o jeito de animar. Clique em cada trilha e compare. Misturar trilhas no mesmo vídeo quebra a identidade do canal — por isso a skill trava a escolha do começo ao fim.</p>
+        </div>
+        <div class="track-tabs rv" id="trackTabs" role="tablist" aria-label="Trilhas visuais"></div>
+        <div class="track-panel rv" id="trackPanel"></div>
+      </div>
+    </section>
+
+    <!-- ================= NICHOS ================= -->
+    <section id="nichos">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">Os 21 nichos</span>
+          <h2>O nicho escolhido decide formato, voz e título</h2>
+          <p class="lead">A skill não trata todo canal igual: cada um dos 21 estilos tem um mapa próprio com o formato que funciona, a promessa do canal, a voz certa e a lógica de título. Clique em um nicho e veja o mapa completo dele.</p>
+        </div>
+        <div class="niche-grid rv" id="nicheGrid"></div>
+        <div class="niche-panel rv" id="nichePanel"></div>
+      </div>
+    </section>
+
+    <!-- ================= BIBLIOTECA ================= -->
+    <section id="biblioteca">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">A biblioteca por dentro</span>
+          <h2>Não é um prompt solto. É um acervo estudado e verificado.</h2>
+          <p class="lead">Por trás dos comandos existe uma biblioteca de referências construída com pesquisa real: canais fichados um a um, livros com ano e fonte, modelos 3D gratuitos baixados e ideias escritas à mão, leva por leva.</p>
+        </div>
+        <div class="lib-grid">
+          <div class="lib-card rv"><b class="num" data-count="300">0</b><h3>ideias de vídeo prontas</h3><p>Cada ideia já vem com título e gancho escritos, distribuídas pelos 21 nichos, com a melhor aposta marcada em cada leva de 5. Acabou o estoque? O “Quero mais ideias” gera 5 novas, sem repetir nenhuma já usada.</p></div>
+          <div class="lib-card rv rv-d1"><b class="num" data-count="53">0</b><h3>canais dark fichados</h3><p>17 brasileiros e 36 do mundo, cada um com inscritos, formato, hook, padrão de thumbnail, vídeos mais vistos, o que copiar e o que evitar — tudo com fonte e data de consulta.</p></div>
+          <div class="lib-card rv rv-d2"><b class="num" data-count="68">0</b><h3>livros verificados</h3><p>De Campbell (1949) e McKee a The YouTube Formula (2026): roteiro, retenção, algoritmo, design de som, teoria das cores, séries, logo e motion design — cada livro com ano, fonte e a aplicação prática dentro da skill.</p></div>
+          <div class="lib-card rv"><b class="num" data-count="20567">0</b><h3>arquivos na biblioteca 3D</h3><p>936 MB de acervo CC0 baixado e organizado — 20.567 arquivos: personagens, esqueletos, cidades, espaço com modelos da NASA, terror, comida e fundo do mar — prontos para a trilha 3D por código, sem custo de crédito.</p></div>
+          <div class="lib-card rv rv-d1"><b class="num" data-count="23">0</b><h3>fórmulas de título</h3><p>Estruturas testadas de título com número, tema famoso e gatilho de segredo ou medo, mais as regras de thumbnail: uma imagem só, alto contraste e no máximo 4 palavras que complementam o título.</p></div>
+          <div class="lib-card rv rv-d2"><b class="num" data-count="27">0</b><h3>ambientes de cena</h3><p>Locais prontos para montar as cenas com a regra das 3 camadas — primeiro plano, assunto no centro e fundo com profundidade — respeitando a paleta fixa do canal: azul-marinho, laranja e branco.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUALIDADE ================= -->
+    <section id="qualidade" style="padding-top:20px">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">Qualidade de verdade</span>
+          <h2>As regras que separam vídeo profissional de rascunho</h2>
+          <p class="lead">A skill nasceu de vídeos reais, aprovados e reprovados. Cada regra abaixo custou retrabalho uma vez — e entrou na skill para nunca mais custar.</p>
+        </div>
+
+        <div class="karaoke rv" aria-label="Demonstração da legenda karaokê">
+          <div class="k-line" id="kLine"></div>
+          <div class="k-sub">LEGENDA KARAOKE — A PALAVRA FALADA FICA AMARELA, SINCRONIZADA COM O ÁUDIO</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card rv">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Sincronia por cena, nunca global</h3>
+            <p>A duração de cada cena vem da transcrição real da narração, medida cena por cena. Escala uniforme no vídeo inteiro já gerou áudio 6 segundos atrás no meio e 14 segundos na frente no fim — por isso a skill verifica 6 inícios de cena com desvio zero antes de entregar.</p>
+          </div>
+          <div class="card rv rv-d1">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></svg></div>
+            <h3>Teste do mudo</h3>
+            <p>Antes de entregar, o clipe é assistido sem som: menos de 3 movimentos em 10 segundos é clipe parado, e clipe parado é refeito. Zoom lento sobre imagem parada nunca é vendido como animação — com os 12 princípios da animação aplicados de verdade.</p>
+          </div>
+          <div class="card rv rv-d2">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
+            <h3>Áudio em 3 camadas, a −14 LUFS</h3>
+            <p>Narração, efeitos no mesmo segundo da ação e música baixa por baixo — mixado no alvo de volume do YouTube, −14 LUFS. A narração é gerada em uma passada suave por capítulo, sem pausas bruscas entre as frases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MONETIZAÇÃO ================= -->
+    <section id="monetizacao">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">Monetização</span>
+          <h2>Crescer sem cair na regra de conteúdo inautêntico</h2>
+          <p class="lead">Em 2026 o YouTube apertou a regra: conteúdo genérico, repetitivo ou feito em massa com template não monetiza — o selo de IA, sozinho, não é o problema. A skill foi desenhada para produzir conteúdo original de verdade, e o comando <code>$monetizar</code> confere o que falta para o seu canal liberar a monetização.</p>
+        </div>
+        <div class="money-grid">
+          <div class="money yes rv">
+            <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3ED598" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg> O que a skill faz</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Roteiro próprio em todo vídeo</b>, com apuração, 2 a 3 fontes citadas na descrição e estrutura variada — nunca o mesmo template trocando só o tema.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Fatos verificados antes de publicar</b>, teorias apresentadas como teorias e conspirações desmentidas com fontes, não alimentadas.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Título provado nos primeiros 10 segundos</b> do vídeo: a promessa da thumbnail é exatamente o que o vídeo entrega.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Voz sintética declarada</b> na descrição e thumbnail de IA identificada quando não é foto real do fato.</span></li>
+            </ul>
+          </div>
+          <div class="money no rv rv-d1">
+            <h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF6B6B" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg> O que ela recusa</h3>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><b>Clickbait que o vídeo não entrega</b>, mesmo quando o título prometeria muitos cliques.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><b>Slideshow de banco de imagens</b> com narração genérica por cima — o formato clássico da desmonetização.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><b>Promessa de renda</b> copiada de página de venda de curso. O dado verificável é volume de views, não ganho garantido.</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span><b>Persona de IA opinando sobre tema sensível</b> (saúde, finanças, leis) — categoria inelegível na política atual.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section id="faq" style="padding-top:20px">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="tag">Perguntas frequentes</span>
+          <h2>Tudo o que você precisa saber antes de começar</h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ================= ACESSO ================= -->
+    <section id="acesso" style="padding-top:10px">
+      <div class="wrap">
+        <div class="install rv">
+          <span class="tag">Acesso à skill</span>
+          <h2>A skill completa por R$20</h2>
+          <p class="lead">Pagamento único de R$20 — sem mensalidade. Você recebe a skill completa: SKILL.md, todas as referências, os 43 comandos, as 300 ideias, as vozes e a biblioteca 3D.</p>
+          <div class="install-steps">
+            <div class="st"><span class="n">PASSO 1</span><b>Chame no WhatsApp</b><p>Toque no botão abaixo e envie a mensagem que já vem pronta: “Quero comprar o acesso à skill Canal Dark — R$20”.</p></div>
+            <div class="st"><span class="n">PASSO 2</span><b>Faça o pagamento único</b><p>Pagamento único de R$20, combinado direto na conversa. Sem assinatura e sem taxa extra.</p></div>
+            <div class="st"><span class="n">PASSO 3</span><b>Receba e ative a skill</b><p>Você recebe o acesso à skill, copia a pasta para o diretório de skills do seu agente e ativa com <code>$canal-dark</code>.</p></div>
+          </div>
+          <div class="cta-row" style="justify-content:center;margin-bottom:0">
+            <a class="btn btn-primary" href="https://wa.me/5511940121453?text=Quero%20comprar%20o%20acesso%20%C3%A0%20skill%20Canal%20Dark%20%E2%80%94%20R%2420" target="_blank" rel="noopener">Comprar pelo WhatsApp — 11 940121453
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#comandos">Rever os comandos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap foot-in">
+        <span><strong style="color:var(--ink)">Canal Dark Skill</strong> — crie e opere um canal sem rosto no YouTube, Shorts e TikTok.</span>
+        <span>Acesso por R$20 (pagamento único): <a href="https://wa.me/5511940121453?text=Quero%20comprar%20o%20acesso%20%C3%A0%20skill%20Canal%20Dark%20%E2%80%94%20R%2420" target="_blank" rel="noopener">WhatsApp 11 940121453</a></span>
+      </div>
+    </footer>
+
+    <script>
+    (function(){
+      "use strict";
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ============ SEMPRE ABRIR NO TOPO ============ */
+      if("scrollRestoration" in history){ history.scrollRestoration = "manual"; }
+      var rootEl = document.documentElement, prevSB = rootEl.style.scrollBehavior;
+      rootEl.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      rootEl.style.scrollBehavior = prevSB;
+
+      /* ============ REVEAL + CONTADORES ============ */
+      function countUp(el){
+        var target = parseInt(el.getAttribute("data-count"),10);
+        if(isNaN(target)) return;
+        el.textContent = target.toLocaleString("pt-BR");
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){
+            e.target.classList.add("in");
+            e.target.querySelectorAll("[data-count]").forEach(countUp);
+            if(e.target.hasAttribute("data-count")) countUp(e.target);
+            io.unobserve(e.target);
+          }
+        });
+      },{threshold:.18});
+      document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+      document.querySelectorAll(".stat b[data-count], .lib-card b[data-count]").forEach(function(el){ io.observe(el); });
+
+      /* ============ TERMINAL ============ */
+      var term = document.getElementById("termBody");
+      var scenes = [
+        {cmd:"$canal-dark", lines:[
+          "<span class='dim'>Skill ativada. Vamos montar seu canal.</span>",
+          "<span class='ok'>✓</span> Pergunta 1 de 13: você já tem nome para o canal?"
+        ]},
+        {cmd:"$ideias", lines:[
+          "<span class='dim'>5 ideias novas para o seu nicho:</span>",
+          "<span class='ok'>★ MELHOR APOSTA:</span> “O mel de 3.000 anos que você ainda pode comer”"
+        ]},
+        {cmd:"$voz", lines:[
+          "<span class='dim'>Tocando as amostras das 26 vozes…</span>",
+          "<span class='ok'>✓</span> Ouça cada uma e escolha a voz fixa do canal."
+        ]},
+        {cmd:"$checklist", lines:[
+          "<span class='ok'>✓</span> Sincronia: 6 cenas conferidas, desvio zero",
+          "<span class='ok'>✓</span> Volume: −14 LUFS · Legenda karaokê queimada"
+        ]}
+      ];
+      var si = 0;
+      function typeScene(){
+        var sc = scenes[si % scenes.length]; si++;
+        term.innerHTML = "";
+        var line = document.createElement("div");
+        line.innerHTML = "<span class='prompt'>›</span> ";
+        var typed = document.createElement("span"); typed.style.color = "#fff"; typed.style.fontWeight = "600";
+        var caret = document.createElement("span"); caret.className = "caret";
+        line.appendChild(typed); line.appendChild(caret);
+        term.appendChild(line);
+        if(reduced){
+          typed.textContent = sc.cmd; caret.remove();
+          sc.lines.forEach(function(l){ var d=document.createElement("div"); d.innerHTML=l; term.appendChild(d); });
+          setTimeout(typeScene, 4200); return;
+        }
+        var i = 0;
+        var typer = setInterval(function(){
+          typed.textContent = sc.cmd.slice(0, ++i);
+          if(i >= sc.cmd.length){
+            clearInterval(typer);
+            setTimeout(function(){
+              caret.remove();
+              sc.lines.forEach(function(l, idx){
+                setTimeout(function(){
+                  var d = document.createElement("div"); d.innerHTML = l;
+                  d.style.opacity = "0";
+                  d.style.transition = "opacity .3s";
+                  term.appendChild(d);
+                  requestAnimationFrame(function(){ d.style.opacity="1"; });
+                  if(idx === sc.lines.length-1) setTimeout(typeScene, 3400);
+                }, 260*(idx+1));
+              });
+            }, 420);
+          }
+        }, 65);
+      }
+      typeScene();
+
+      /* ============ PIPELINE ============ */
+      var steps = [
+        {n:"Entrevista", t:"13 perguntas que montam o perfil do canal", d:"Tudo começa com $canal-dark. A skill pergunta primeiro se você já tem nome — se não tiver, ela cria 5 nomes novos verificados no YouTube a partir do estilo escolhido. Depois define plataforma, duração, promessa, formato, trilha visual, voz, legenda, nível de animação, ambiente, áudio e frequência. As respostas viram o perfil salvo do canal: nos próximos vídeos, ela só pergunta o que mudou.", f:["Nomes verificados no YouTube antes de mostrar — nome de canal grande existente é descartado","O estilo escolhido decide formato, voz, thumbnail e títulos do canal inteiro","A logo é a pergunta 13, a última: identidade vem depois da estratégia"]},
+        {n:"Concorrentes", t:"Estudo de 5 a 8 canais do mesmo nicho", d:"Antes de qualquer roteiro, a skill estuda quem já faz o que você quer fazer: inscritos, frequência, duração típica e os 3 vídeos mais vistos de cada canal, usando a biblioteca de 53 canais fichados e o vidIQ. Você copia estrutura e ritmo — nunca frases, imagens ou números inventados.", f:["Cada ficha tem o que copiar e o que evitar, com fonte e data","Fórmula de título e padrão de thumbnail anotados de cada sucesso","Premissa errada é corrigida: canal que não é dark não entra como dark"]},
+        {n:"Roteiro", t:"Hook primeiro, estrutura profissional depois", d:"O roteiro nasce pelo hook: 30 segundos no vídeo longo (10 provando o título, 10 dizendo por que importa, 10 resumindo a história), 1 a 3 segundos no Short e 1 a 2 no TikTok. A estrutura usa uma das 4 consagradas — Jornada do Herói, 3 Atos, Save the Cat ou Círculo de Harmon — e cada fato ganha uma micro-história e 2 a 3 fontes.", f:["Checklist SUCCESs aplicado ao título, ao hook e ao fato central","O melhor momento fica aos dois terços do vídeo, com teasers a cada 2–3 min","Frases curtas, escritas para o ouvido e lidas em voz alta antes de aprovar"]},
+        {n:"Revisão", t:"Diagnóstico do roteiro antes de gastar crédito ou render", d:"Com $revisar, o roteiro aprovado é diagnosticado antes de gerar narração ou clipe, achando onde o roteiro sangra espectadores. É a etapa que impede gastar crédito, render e tempo de montagem com um texto que perderia o público no meio — o problema é encontrado no papel, quando corrigir ainda é barato.", f:["Comando direto: $revisar, logo depois de aprovar o roteiro","Aponta onde o roteiro sangra espectadores, trecho a trecho","Só avança para o storyboard depois do diagnóstico"]},
+        {n:"Storyboard", t:"O roteiro quebrado em cenas de ±10 segundos", d:"Cada cena vira um clipe, descrita com narração, ação do personagem, ação do assunto, ambiente, câmera, efeito sonoro, texto na tela e transição. Cena sem ação não existe: é reescrita. Você aprova o storyboard antes de qualquer render ou geração — é o que evita refazer clipes caros.", f:["Vídeo longo: 5 a 8 cenas por capítulo · Short: 5 a 6 cenas no total","Tempos do storyboard são estimativa: a duração real vem da narração pronta","Comando direto: $storyboard, logo depois de aprovar o roteiro"]},
+        {n:"Clipe de teste", t:"1 cena aprovada antes do vídeo inteiro", d:"Com $teste, a skill produz um único clipe com visual, movimento e voz reais. Você aprova o estilo com 1 cena em vez de descobrir o problema com o vídeo todo pronto. Junto vai o teste do mudo: assistir sem som e contar os movimentos — menos de 3 em 10 segundos, o clipe é refeito.", f:["Aprova visual, animação e voz de uma vez só","Nunca entregue zoom lento como animação — a regra está escrita na skill","Personagem e mascote validados na ficha do $personagem antes de gerar"]},
+        {n:"Produção", t:"Narração, animação e ambiente na trilha escolhida", d:"A narração é gerada com o gerador de voz da skill, em uma passada suave por capítulo, no ritmo de ±130 palavras por minuto. O visual sai na trilha travada na entrevista — realista por IA, 3D estilo Pixar por IA, 3D por código ou infográfico 2D por código — com ambiente em 3 camadas por capítulo e a paleta fixa do canal.", f:["Animação completa: gestos com intenção e câmera cortando a cada 2–4 s","Áudio em 3 camadas: narração, efeitos e música, mixado a −14 LUFS","Nada de baixar clipe de outro canal: gráfico e mapa são criados por vídeo"]},
+        {n:"Montagem", t:"Sincronia medida na transcrição real", d:"Os clipes são montados na ordem do storyboard e cada cena é alinhada à duração real da fala dela, medida na transcrição da narração. A narração nunca é editada para caber no vídeo — é o vídeo que segue a narração. No fim, a legenda karaokê é queimada: palavra falada em amarelo, resto em branco com contorno preto.", f:["Proibido: escala uniforme no vídeo inteiro para “fechar” a duração","Conferência em 6 inícios de cena espalhados, com desvio zero","Exportação: 1920×1080 no longo, 1080×1920 no Short e no TikTok"]},
+        {n:"Publicação", t:"Publica certo em cada plataforma e mede", d:"Título de uma das 23 fórmulas, thumbnail de uma imagem e até 4 palavras, descrição com fontes e pergunta nos comentários, 10 a 15 tags e tela final apontando para o vídeo irmão. Depois, $stats lê retenção e cliques e muda uma variável por vez — e $monetizar confere o caminho da monetização.", f:["Test & Compare de até 3 títulos/thumbnails quando o canal permite","Benchmark honesto: segurar 35–40% já é acima da média (média: 23,7%)","Um Short de até 40 s com o fato mais visual acompanha cada vídeo longo"]}
+      ];
+      var pipeSteps = document.getElementById("pipeSteps");
+      var pipePanel = document.getElementById("pipePanel");
+      var curStep = 0;
+      steps.forEach(function(s, i){
+        var b = document.createElement("button");
+        b.className = "pipe-btn" + (i===0 ? " active" : "");
+        b.setAttribute("role","tab");
+        b.innerHTML = "<span class='num'>ETAPA " + (i+1) + "</span>" + s.n;
+        b.addEventListener("click", function(){ showStep(i); });
+        pipeSteps.appendChild(b);
+      });
+      function showStep(i){
+        curStep = i;
+        pipeSteps.querySelectorAll(".pipe-btn").forEach(function(b, j){ b.classList.toggle("active", j===i); });
+        var s = steps[i];
+        var facts = s.f.map(function(x){
+          return "<li><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4'><path d='M20 6 9 17l-5-5'/></svg><span>" + x + "</span></li>";
+        }).join("");
+        pipePanel.innerHTML =
+          "<div><h3>" + s.t + "</h3><p>" + s.d + "</p>" +
+          "<div class='pipe-nav'><button class='mini-btn' id='pipePrev'" + (i===0?" disabled":"") + ">← Etapa anterior</button>" +
+          "<button class='mini-btn' id='pipeNext'" + (i===steps.length-1?" disabled":"") + ">Próxima etapa →</button></div></div>" +
+          "<ul class='pipe-facts'>" + facts + "</ul>";
+        var pv = document.getElementById("pipePrev"), nx = document.getElementById("pipeNext");
+        if(pv) pv.addEventListener("click", function(){ showStep(curStep-1); });
+        if(nx) nx.addEventListener("click", function(){ showStep(curStep+1); });
+        if(!reduced){
+          pipePanel.style.opacity = ".35";
+          requestAnimationFrame(function(){
+            pipePanel.style.transition = "opacity .25s ease";
+            pipePanel.style.opacity = "1";
+          });
+        }
+      }
+      showStep(0);
+
+      /* ============ COMANDOS ============ */
+      var CATS = ["Todos","Começo","Ideias e roteiro","Produção","Publicação","Gestão"];
+      var COMMANDS = [
+        {c:"$canal-dark", cat:"Começo", s:"Ativa a skill", d:"O comando principal. Começa a entrevista de abertura do zero ou continua o trabalho do canal que já existe, usando o perfil salvo. Pode vir com o pedido junto, e a entrevista já começa dele.", ex:"$canal-dark quero um vídeo novo"},
+        {c:"$help", cat:"Começo", s:"Lista de comandos", d:"Mostra a lista completa dos 43 comandos com uma explicação curta de cada um. Funciona a qualquer momento, no meio de qualquer trabalho, sem começar a entrevista e sem apagar nada do que já foi feito.", ex:"$help"},
+        {c:"$canais", cat:"Começo", s:"Canais criados", d:"Mostra os canais criados na máquina, com nome, @, nicho e plataforma de cada um e qual é o ativo, e deixa trocar o perfil ativo tocando num deles.", ex:"$canais"},
+        {c:"$status", cat:"Começo", s:"Onde o canal está", d:"Mostra o perfil salvo do canal e tudo o que já foi feito: vídeos prontos, roteiros escritos, ideias e nomes já usados. É o comando para retomar depois de dias sem abrir o chat.", ex:"$status"},
+        {c:"$nicho", cat:"Começo", s:"Trocar de nicho", d:"Troca o nicho do canal sem trocar o nome. A skill ajusta o mapa do canal — formato, voz recomendada, títulos e referências — para o novo estilo entre os 21 mapeados.", ex:"$nicho"},
+        {c:"$ideias", cat:"Ideias e roteiro", s:"Ideias de vídeo", d:"Mostra ideias do catálogo de 300, todas com título e gancho prontos e a melhor aposta marcada com o motivo. Pediu mais? Gera 5 novas na hora, sem repetir nenhuma da conversa nem do registro de ideias usadas.", ex:"$ideias"},
+        {c:"$nomes", cat:"Ideias e roteiro", s:"Nomes de canal", d:"Cria 5 nomes novos para o canal a partir das fórmulas do estilo escolhido. Cada nome é verificado no YouTube antes de aparecer — e nomes já sugeridos em outros chats nunca se repetem.", ex:"$nomes"},
+        {c:"$tema", cat:"Ideias e roteiro", s:"Pesquisar um tema", d:"Pesquisa um tema a fundo antes do roteiro: o que se sabe, o que é mito, quais os ângulos e as fontes confiáveis. É a base para roteiros que não repetem o senso comum errado.", ex:"$tema buracos negros"},
+        {c:"$fontes", cat:"Ideias e roteiro", s:"Verificar fatos", d:"Verifica as fontes de cada fato do roteiro antes de publicar. Alegação sem fonte é marcada, teoria é tratada como teoria e número sem origem não entra no vídeo.", ex:"$fontes"},
+        {c:"$concorrentes", cat:"Ideias e roteiro", s:"Estudar concorrentes", d:"Estuda 5 a 8 canais do mesmo nicho com a biblioteca de 53 canais fichados e o vidIQ: inscritos, frequência, duração e os vídeos mais vistos, com a fórmula de título e o padrão de thumbnail de cada sucesso.", ex:"$concorrentes"},
+        {c:"$gancho", cat:"Ideias e roteiro", s:"Ganchos de abertura", d:"Gera 5 opções de gancho para um vídeo, no tamanho certo da plataforma: 30 segundos no longo, 1 a 3 segundos no Short, 1 a 2 no TikTok — usando os 5 tipos verificados de abertura.", ex:"$gancho"},
+        {c:"$titulo", cat:"Ideias e roteiro", s:"Títulos que clicam", d:"Gera 5 títulos com as 23 fórmulas da skill e marca a melhor aposta com o motivo. Todo título passa pela regra de ouro: precisa ser provado nos primeiros 10 segundos do vídeo.", ex:"$titulo"},
+        {c:"$roteiro", cat:"Ideias e roteiro", s:"Escrever o roteiro", d:"Escreve o roteiro completo do próximo vídeo usando o perfil salvo: hook primeiro, estrutura profissional, capítulos a cada ±70 segundos, micro-história em cada fato e fontes citadas. Ideia escolhida? Antes, verifica no YouTube se o tema já está saturado.", ex:"$roteiro sobre mistérios do Brasil"},
+        {c:"$revisar", cat:"Ideias e roteiro", s:"Revisar o roteiro", d:"Diagnostica o roteiro aprovado antes de gerar narração ou clipe, achando onde o roteiro sangra espectadores.", ex:"$revisar"},
+        {c:"$referencia", cat:"Ideias e roteiro", s:"Dissecar referência", d:"Disseca um vídeo de referência quadro a quadro antes de produzir, medindo ritmo, cortes e camadas para copiar a gramática do estilo sem copiar a identidade do criador.", ex:"$referencia com o link do vídeo"},
+        {c:"$serie", cat:"Ideias e roteiro", s:"Planejar uma série", d:"Planeja uma série de vídeos sobre um tema grande, com arco e ordem dos episódios. Funciona muito bem com o Círculo de Harmon: cada episódio é uma volta completa que puxa a próxima.", ex:"$serie"},
+        {c:"$storyboard", cat:"Produção", s:"Cenas do vídeo", d:"Quebra o roteiro aprovado em cenas de ±10 segundos, uma por clipe, com narração, ações, ambiente, câmera, efeito, texto na tela e transição. É a aprovação que evita refazer clipes depois de prontos.", ex:"$storyboard"},
+        {c:"$personagem", cat:"Produção", s:"Ficha do personagem", d:"Cria a ficha do personagem ou mascote — aparência, roupa, expressões e poses — para copiar em todos os prompts e manter ele idêntico do primeiro ao último clipe.", ex:"$personagem"},
+        {c:"$teste", cat:"Produção", s:"Clipe de teste", d:"Produz 1 clipe de teste com 1 cena do storyboard para aprovar visual, movimento e voz antes de gastar tempo e crédito no vídeo inteiro. Inclui o teste do mudo.", ex:"$teste"},
+        {c:"$voz", cat:"Produção", s:"Escolher a voz", d:"Toca as amostras reais dos 26 estilos de voz, todas falando a mesma frase, para você escolher ouvindo. Tem a opção “Não entendi”, que explica tudo em linguagem simples. A escolha fica fixa no perfil do canal.", ex:"$voz"},
+        {c:"$musica", cat:"Produção", s:"Música do vídeo", d:"Escolhe a música de fundo do vídeo conforme o clima do nicho — sempre baixa sob a narração, dentro da mixagem de 3 camadas que mira os −14 LUFS do YouTube.", ex:"$musica"},
+        {c:"$efeitos", cat:"Produção", s:"Efeitos sonoros", d:"Monta o banco de efeitos sonoros do vídeo: um efeito por ideia ou ação, disparado no mesmo segundo em que a ação acontece na tela.", ex:"$efeitos"},
+        {c:"$audio", cat:"Produção", s:"Revisar o áudio", d:"Revisa o áudio de um vídeo pronto: sincronia de efeitos, volume da narração contra a música e o alvo de −14 LUFS, antes de publicar.", ex:"$audio"},
+        {c:"$legenda", cat:"Produção", s:"Legenda karaokê", d:"Escolhe o estilo da legenda e confere a legenda queimada no vídeo. O padrão é o karaokê: texto branco em negrito com contorno preto e a palavra falada no momento em amarelo, gerada da transcrição real da narração.", ex:"$legenda"},
+        {c:"$intro", cat:"Produção", s:"Intro e outro", d:"Cria a abertura e o encerramento do canal. Em vídeo curto, nada de intro antes do gancho: a marca entra como selo rápido depois dele, e o outro fecha com CTA de 2 opções.", ex:"$intro"},
+        {c:"$template", cat:"Produção", s:"Template do canal", d:"Cria o template fixo de produção do canal — estrutura visual e de roteiro reaproveitável — variando a substância de cada vídeo para não cair na regra de conteúdo repetitivo.", ex:"$template"},
+        {c:"$thumbnail", cat:"Publicação", s:"Título + thumbnail", d:"Cria o título e a thumbnail do vídeo: uma imagem só, alto contraste e no máximo 4 palavras que complementam o título sem repeti-lo. Suporta Test & Compare com até 3 variações.", ex:"$thumbnail"},
+        {c:"$capa", cat:"Publicação", s:"Capa vertical", d:"Cria a capa do vídeo vertical para TikTok e Shorts, onde não existe thumbnail: é um frame do vídeo, então o primeiro quadro já nasce pensado como capa, com o assunto no centro da zona segura.", ex:"$capa"},
+        {c:"$logo", cat:"Publicação", s:"Logo do canal", d:"Cria a logo do canal a partir do perfil salvo, com estilo e paleta do nicho — e testada pequena, em 98×98, para continuar reconhecível como foto de perfil.", ex:"$logo"},
+        {c:"$banner", cat:"Publicação", s:"Banner do canal", d:"Cria a arte do banner do YouTube em 2560×1440 a partir do perfil e da identidade do canal, com a promessa em uma frase na zona segura.", ex:"$banner"},
+        {c:"$descricao", cat:"Publicação", s:"Descrição do canal", d:"Escreve ou reescreve a descrição do canal em português direto: tema, frequência de postagem e o convite para o público sugerir o próximo tema.", ex:"$descricao"},
+        {c:"$short", cat:"Publicação", s:"Longo vira Short", d:"Adapta um vídeo longo do YouTube para Short ou TikTok: pega o fato mais visual, recorta para o gancho de 1 a 3 segundos e ajusta duração, legenda e capa para a plataforma vertical.", ex:"$short"},
+        {c:"$publicar", cat:"Publicação", s:"Publicar e medir", d:"Guia a publicação completa com o passo certo de cada plataforma: título, descrição com fontes, tags, visibilidade, tela final — e o que medir depois que o vídeo estiver no ar.", ex:"$publicar"},
+        {c:"$checklist", cat:"Publicação", s:"Pré-publicação", d:"Roda o checklist completo antes de subir o vídeo: sincronia, continuidade de personagem e voz, fatos e fontes, título provado, volume e legenda — nada publica sem passar.", ex:"$checklist"},
+        {c:"$portoes", cat:"Publicação", s:"Portões de qualidade", d:"Roda todos os portões de qualidade de uma vez no vídeo final e devolve aprovados e reprovados com o número de cada um.", ex:"$portoes"},
+        {c:"$varredura", cat:"Publicação", s:"Varredura do vídeo", d:"Roda o blackdetect e o freezedetect no vídeo final e devolve os trechos com problema e o LUFS medido.", ex:"$varredura"},
+        {c:"$automatizar", cat:"Gestão", s:"Automação do canal", d:"Liga a automação de conteúdo do canal: produz o próximo vídeo da fila na manhã do dia da postagem e posta no TikTok no horário do calendário, sem você pedir cada etapa.", ex:"$automatizar"},
+        {c:"$plano", cat:"Gestão", s:"Plano de 10 vídeos", d:"Mostra o plano dos 10 primeiros vídeos — 3 temas evergreen famosos, 3 listas de dez, 2 continuações do que performou e 2 experimentos — e em qual deles o canal está.", ex:"$plano"},
+        {c:"$agenda", cat:"Gestão", s:"Calendário de posts", d:"Monta o calendário de postagens do canal com data de publicação e prazo de cada entrega, na frequência definida na entrevista.", ex:"$agenda"},
+        {c:"$stats", cat:"Gestão", s:"Medir resultados", d:"Mede o resultado dos vídeos publicados — retenção, cliques na thumbnail e tempo de exibição — compara com os benchmarks reais e diz exatamente o que mudar no próximo, uma variável por vez.", ex:"$stats"},
+        {c:"$monetizar", cat:"Gestão", s:"Rumo à monetização", d:"Confere se o canal já cumpre os requisitos de monetização do YouTube, o que ainda falta e os cuidados com a regra de conteúdo inautêntico de 2026.", ex:"$monetizar"},
+        {c:"$corrigir", cat:"Gestão", s:"Corrigir sem refazer", d:"Corrige um problema específico de um vídeo pronto — como uma cena fora de sincronia — remontando só o trecho com defeito, em vez de refazer o vídeo inteiro.", ex:"$corrigir"},
+        {c:"$backup", cat:"Gestão", s:"Backup do canal", d:"Faz o backup dos arquivos do canal: perfil, roteiros, storyboards e registros de nomes e ideias usadas, para nada se perder entre um chat e outro.", ex:"$backup"}
+      ];
+      var cmdGrid = document.getElementById("cmdGrid");
+      var cmdDetail = document.getElementById("cmdDetail");
+      var cmdSearch = document.getElementById("cmdSearch");
+      var cmdChips = document.getElementById("cmdChips");
+      var activeCat = "Todos", activeCmd = "$canal-dark";
+      CATS.forEach(function(cat){
+        var b = document.createElement("button");
+        b.className = "chip" + (cat==="Todos" ? " active" : "");
+        b.textContent = cat;
+        b.addEventListener("click", function(){
+          activeCat = cat;
+          cmdChips.querySelectorAll(".chip").forEach(function(x){ x.classList.toggle("active", x===b); });
+          filterCmds();
+        });
+        cmdChips.appendChild(b);
+      });
+      COMMANDS.forEach(function(item){
+        var b = document.createElement("button");
+        b.className = "cmd-btn" + (item.c===activeCmd ? " active" : "");
+        b.setAttribute("data-cmd", item.c);
+        b.setAttribute("data-cat", item.cat);
+        b.setAttribute("data-search", (item.c + " " + item.s + " " + item.d).toLowerCase());
+        b.innerHTML = item.c + "<small>" + item.s + "</small>";
+        b.addEventListener("click", function(){ selectCmd(item.c); });
+        cmdGrid.appendChild(b);
+      });
+      var emptyMsg = document.createElement("div");
+      emptyMsg.className = "cmd-empty"; emptyMsg.style.display = "none";
+      emptyMsg.textContent = "Nenhum comando encontrado. Tente outra palavra — ou digite $help no chat e veja a lista completa.";
+      cmdGrid.appendChild(emptyMsg);
+      function filterCmds(){
+        var q = cmdSearch.value.trim().toLowerCase();
+        var visible = 0;
+        cmdGrid.querySelectorAll(".cmd-btn").forEach(function(b){
+          var okCat = activeCat==="Todos" || b.getAttribute("data-cat")===activeCat;
+          var okQ = !q || b.getAttribute("data-search").indexOf(q) !== -1;
+          var show = okCat && okQ;
+          b.classList.toggle("hide", !show);
+          if(show) visible++;
+        });
+        emptyMsg.style.display = visible ? "none" : "block";
+      }
+      cmdSearch.addEventListener("input", filterCmds);
+      function selectCmd(name, initial){
+        activeCmd = name;
+        cmdGrid.querySelectorAll(".cmd-btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-cmd")===name); });
+        var item = COMMANDS.filter(function(x){ return x.c===name; })[0];
+        if(!item) return;
+        cmdDetail.innerHTML =
+          "<div class='cmd-name'>" + item.c + "</div>" +
+          "<div class='cmd-cat'>" + item.cat + " · " + item.s + "</div>" +
+          "<p>" + item.d + "</p>" +
+          "<div class='lbl'>Exemplo de uso</div>" +
+          "<div class='cmd-ex'><code>" + item.ex + "</code><button class='copy-btn' type='button'>Copiar</button></div>" +
+          "<p style='margin-top:18px;font-size:.85rem'>Digite exatamente assim no chat do seu agente, com o $ na frente.</p>";
+        var btn = cmdDetail.querySelector(".copy-btn");
+        btn.addEventListener("click", function(){
+          function done(){ btn.textContent = "Copiado ✓"; btn.classList.add("done"); setTimeout(function(){ btn.textContent="Copiar"; btn.classList.remove("done"); }, 1600); }
+          if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(item.ex).then(done, done); } else { done(); }
+        });
+        if(!reduced){
+          cmdDetail.animate([{opacity:.35},{opacity:1}],{duration:180, easing:"ease-out"});
+        }
+        if(!initial && window.innerWidth <= 1020){
+          cmdDetail.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"nearest"});
+        }
+      }
+      selectCmd("$canal-dark", true);
+
+      /* ============ VOZES ============ */
+      var VOICES = [
+        {n:"Jovem e animada", f:"assets/voz/voz-01.mp3", d:"Energia alta, ritmo rápido e frases curtas, como quem conta uma novidade.", uso:"Curiosidades leves, listas e enigmas", modelo:"Bright Side · 44,5 mi de inscritos"},
+        {n:"Grave e misteriosa", f:"assets/voz/voz-02.mp3", d:"Voz baixa e lenta, com pausa longa antes do fato chocante — tom de segredo.", uso:"Mistérios, terror e casos sem explicação", modelo:"DrossRotzank · 24,2 mi de inscritos"},
+        {n:"Calma e didática", f:"assets/voz/voz-03.mp3", d:"Pausada e clara, cada palavra no seu lugar, como um professor explicando.", uso:"Ciência explicada, “como funciona” e espaço", modelo:"RealLifeLore · 7,93 mi de inscritos"},
+        {n:"Documentário", f:"assets/voz/voz-04.mp3", d:"Neutra e firme, tom de documentário de TV, sem emoção exagerada.", uso:"História, mistérios e documentário", modelo:"Facts Verse · 9,06 mi de inscritos"},
+        {n:"Locutor de rádio", f:"assets/voz/voz-05.mp3", d:"Rápida e marcante, com ritmo de contagem regressiva e dicção forte.", uso:"Countdown, Top 10 e curiosidades rápidas", modelo:"WatchMojo · 25,8 mi de inscritos"},
+        {n:"Sussurrada", f:"assets/voz/voz-06.mp3", d:"Quase sussurrando, baixa e calma — o contraste com o conteúdo é o efeito.", uso:"Histórias de terror e mistérios noturnos", modelo:"Chills · 6,17 mi de inscritos"},
+        {n:"Feminina suave", f:"assets/voz/voz-07.mp3", d:"Leve e calma, como uma conversa tranquila contando um fato curioso.", uso:"Curiosidades e ciência leve", modelo:"Escolha clássica de canais de fatos diários"},
+        {n:"Feminina marcante", f:"assets/voz/voz-08.mp3", d:"Firme e confiante, como quem domina o assunto e não tem dúvida.", uso:"Mistérios e casos reais", modelo:"Presença forte em canais de true crime"},
+        {n:"Mascote e personagem", f:"assets/voz/voz-09.mp3", d:"Voz de personagem, aguda e expressiva, feita para combinar com um mascote.", uso:"Canais com mascote ou personagem fixo", modelo:"A voz vira parte do personagem"},
+        {n:"Desafiadora", f:"assets/voz/voz-10.mp3", d:"Provoca o espectador o tempo todo: “você consegue resolver?”", uso:"Enigmas, quizzes e desafios", modelo:"INCRÍVEL · formato de desafio"},
+        {n:"Sábio e experiente", f:"assets/voz/voz-11.mp3", d:"Voz grave e pausada, tom de quem já viu muita coisa, ritmo sem pressa.", uso:"História e mitologia", gerador:"Boomy Mountain · avocado_v2:magnus · velocidade 95"},
+        {n:"Sério e sisudo", f:"assets/voz/voz-12.mp3", d:"Voz rouca e firme, tom sério, sem brincadeira, com pausa antes da revelação.", uso:"Crimes e mistérios", gerador:"Gruff Brick · avocado_v2:vincent · velocidade 100"},
+        {n:"Vovó que conta histórias", f:"assets/voz/voz-13.mp3", d:"Voz de avó, calma e carinhosa, como quem conta história antes de dormir.", uso:"Contos", gerador:"Homespun Basket · avocado_v2:myrtle · velocidade 90"},
+        {n:"Contador de histórias casual", f:"assets/voz/voz-14.mp3", d:"Voz de amigo contando um caso, natural, sem pressa e sem formalidade.", uso:"Curiosidades", gerador:"Fluid Hammock · avocado_v2:ronan · velocidade 105"},
+        {n:"Alegre e energética", f:"assets/voz/voz-15.mp3", d:"Voz jovem, rápida e animada, tom para cima e frases curtas.", uso:"Listas e público jovem", gerador:"Bubbly Pompom · avocado_v2:lumi · velocidade 120"},
+        {n:"Irônica e sarcástica", f:"assets/voz/voz-16.mp3", d:"Voz que debocha com ironia, com pausa antes da punchline.", uso:"Mitos desmentidos", gerador:"Cheeky Bubble · avocado_v2:rumi · velocidade 120"},
+        {n:"Épico e imponente", f:"assets/voz/voz-17.mp3", d:"Voz forte de trailer de cinema, tom grande, com pausa antes da frase de impacto.", uso:"Espaço e documentário épico", gerador:"Atlas · avocado_v2:atlas · velocidade 100"},
+        {n:"Calma e reconfortante", f:"assets/voz/voz-18.mp3", d:"Voz suave e acolhedora, como um abraço, com ritmo confortável.", uso:"Psicologia e histórias emocionantes", gerador:"Soothing Ribbon · avocado_v2:isabella · velocidade 95"},
+        {n:"Narrador grave e profundo", f:"assets/voz/voz-19.mp3", d:"Voz grave, profunda e ressonante, presença de narrador clássico de documentário.", uso:"Documentário, ciência e terror narrado", eleven:"Roger · ID CwhRBWXzGAHq8TQ4Fs17 · eleven_v3 · stability 0,5 · similarity 0,75 · velocidade nativa"},
+        {n:"Épico e imponente (trailer)", f:"assets/voz/voz-20.mp3", d:"Voz poderosa de trailer de cinema, imponente e dramática, feita para o momento de virada.", uso:"Clímax, revelações, guerras e história", eleven:"Adam · ID pNInz6obpgDQGcFmaJgB · eleven_v3 · stability 0,5 · similarity 0,75 · velocidade nativa"},
+        {n:"Feminina quente e madura", f:"assets/voz/voz-21.mp3", d:"Voz feminina quente, madura e acolhedora, narração envolvente e natural.", uso:"Histórias, curiosidades e bem-estar", eleven:"Sarah · ID EXAVITQu4vr4xnSDxMaL · eleven_v3 · stability 0,5 · similarity 0,75 · velocidade nativa"},
+        {n:"Jovem energético", f:"assets/voz/voz-22.mp3", d:"Voz jovem, energética e rápida, ritmo de quem está no meio da ação.", uso:"Games, desafios e Shorts rápidos", eleven:"Liam · ID TX3LPaxmHKxFdv7VOQHJ · eleven_v3 · stability 0,5 · similarity 0,75 · velocidade nativa"},
+        {n:"Sussurrada / terror", f:"assets/voz/voz-23.mp3", d:"Voz sussurrada e íntima, com a tag [whispers], clima de suspense direto no ouvido.", uso:"Terror, suspense e ASMR", eleven:"River · ID SAz9YHcvj6GT2YYXdXww · eleven_v3 · stability 0,5 · similarity 0,75 · velocidade nativa · tag [whispers]"},
+        {n:"Personagem malandro", f:"assets/voz/voz-24.mp3", d:"Voz de personagem malandro e expressiva, com humor, atitude e um toque debochado.", uso:"Elenco, vilão divertido e antagonista", eleven:"Callum · ID N2lVS1w4EtoT3dr4eOWO · eleven_v3 · stability 0,5 · similarity 0,75 · velocidade nativa"},
+        {n:"Calma e didática (feminina)", f:"assets/voz/voz-25.mp3", d:"Voz feminina calma, clara e didática, explicação passo a passo sem pressa.", uso:"Como funciona, tutoriais e ciência", eleven:"Alice · ID Xb7hH8MSUJpSbSDYk0k2 · eleven_v3 · stability 0,5 · similarity 0,75 · velocidade nativa"},
+        {n:"Feminina jovem e alegre", f:"assets/voz/voz-26.mp3", d:"Voz feminina jovem, alegre e leve, tom animado e próximo do público.", uso:"Curiosidades leves e público jovem", eleven:"Jessica · ID cgSgspJ2msm6clMCkdW9 · eleven_v3 · stability 0,5 · similarity 0,75 · velocidade nativa"}
+      ];
+      var voiceGrid = document.getElementById("voiceGrid");
+      var audio = new Audio();
+      var playingIdx = -1;
+      VOICES.forEach(function(v, i){
+        var card = document.createElement("div");
+        card.className = "voice rv";
+        card.innerHTML =
+          "<button class='play-btn' type='button' aria-label='Ouvir a voz " + v.n + "'>" +
+            "<svg viewBox='0 0 24 24' fill='currentColor' class='ic-play'><path d='M8 5.5v13l11-6.5z'/></svg>" +
+            "<svg viewBox='0 0 24 24' fill='currentColor' class='ic-pause' style='display:none'><path d='M7 5h4v14H7zM13 5h4v14h-4z'/></svg>" +
+          "</button>" +
+          "<div><h3>" + v.n + " <span class='vn'>VOZ " + String(i+1).padStart(2,"0") + "</span>" +
+          "<span class='eq' aria-hidden='true'><i></i><i></i><i></i><i></i></span></h3>" +
+          "<p>" + v.d + "</p>" +
+          "<p class='meta'>Melhor em: <b>" + v.uso + "</b><br>" + (v.eleven ? "ElevenLabs: " + v.eleven : (v.gerador ? "Voz do gerador: " + v.gerador : "Referência: " + v.modelo)) + "</p></div>";
+        var btn = card.querySelector(".play-btn");
+        btn.addEventListener("click", function(){
+          if(playingIdx === i && !audio.paused){ audio.pause(); return; }
+          audio.src = v.f;
+          playingIdx = i;
+          var p = audio.play();
+          if(p && p.catch){ p.catch(function(){ playingIdx = -1; updateVoices(); }); }
+          updateVoices();
+        });
+        voiceGrid.appendChild(card);
+        io.observe(card);
+      });
+      function updateVoices(){
+        voiceGrid.querySelectorAll(".voice").forEach(function(card, j){
+          var on = (j === playingIdx && !audio.paused);
+          card.classList.toggle("playing", on);
+          card.querySelector(".ic-play").style.display = on ? "none" : "block";
+          card.querySelector(".ic-pause").style.display = on ? "block" : "none";
+        });
+      }
+      audio.addEventListener("pause", updateVoices);
+      audio.addEventListener("error", function(){ playingIdx = -1; updateVoices(); });
+      audio.addEventListener("ended", function(){ playingIdx = -1; updateVoices(); });
+
+      /* ============ TRILHAS ============ */
+      var TRACKS = [
+        {k:"Trilha 1 · Padrão", n:"Realista por IA", s:"Visual de cinema, pessoas e lugares de verdade, produção rápida.", d:"A trilha padrão da skill. Os clipes são gerados por IA com visual realista e o grande desafio é a continuidade: o mesmo personagem, igual em todos os clipes. Por isso a ficha do personagem ($personagem) é criada antes do primeiro clipe e copiada em todos os prompts.", specs:[["Ferramentas","Gerador de vídeo por IA"],["Tempo","Clipes de ±10 s por geração"],["Custo","Por crédito de geração"]]},
+        {k:"Trilha 2", n:"3D estilo Pixar por IA", s:"Séries com protagonista fixo em animação 3D estilo Pixar, modelo Crânio Era.", d:"A trilha das histórias seriadas com protagonista fixo: animação 3D estilo Pixar gerada por IA, como a série História do Tomate do Crânio Era. A ficha do personagem e o bloco de estilo são travados e copiados em todos os prompts, para o mesmo personagem aparecer igual em todos os clipes de 10 segundos, sempre com cliffhanger no fim da parte.", specs:[["Ferramentas","Gerador de vídeo por IA, estilo Pixar"],["Tempo","Clipes de ±10 s por geração"],["Custo","Por crédito de geração"]]},
+        {k:"Trilha 3", n:"3D low-poly por código", s:"O vídeo todo animado em Blender + Python, com identidade própria.", d:"Nenhum crédito de IA: a cena inteira é construída e animada por código, com controle total de cada movimento, gesto e corte de câmera. Usa a biblioteca CC0 da skill — 936 MB e 20.567 arquivos prontos — adaptados à paleta do canal. O preço é o tempo de render.", specs:[["Ferramentas","Blender 4.5 + Python"],["Tempo","±20 min de render por clipe de 10 s"],["Custo","Zero crédito — só tempo de máquina"]]},
+        {k:"Trilha 4", n:"Infográfico 2D por código", s:"Motion graphics com diagramas, mapas e números grandes.", d:"A trilha do vídeo 1 do canal O Laboratório Curioso: 72 cenas em fundo azul-marinho com painéis, diagramas e números exatos, renderizadas em 20 a 30 minutos no total. Sem crédito de IA, sem espera de render 3D — o desafio é desenhar cada diagrama por código. Existe também a variante de histórias 2D por código com renderFrame(n) e os 4 estilos de quadros de movimento.", specs:[["Ferramentas","Python + PIL"],["Tempo","Segundos de render por cena"],["Custo","Zero crédito — texto e números exatos"]]},
+        {k:"Trilha 5", n:"Imagem estática com zoom", s:"A opção mais simples — com aviso honesto de retenção.", d:"Imagem parada com zoom e cortes. É a trilha mais rápida de produzir, mas a skill é direta: imagem parada por 30 segundos faz o espectador sair, mesmo com boa narração. Serve para testes e formatos específicos, nunca disfarçada de animação.", specs:[["Ferramentas","Imagens + zoom na montagem"],["Tempo","A mais rápida das cinco"],["Custo","Mínimo — com risco de retenção"]]}
+      ];
+      var trackTabs = document.getElementById("trackTabs");
+      var trackPanel = document.getElementById("trackPanel");
+      TRACKS.forEach(function(t, i){
+        var b = document.createElement("button");
+        b.className = "track-tab" + (i===0 ? " active" : "");
+        b.setAttribute("role","tab");
+        b.innerHTML = "<span class='tt-k'>" + t.k + "</span><h3>" + t.n + "</h3><p>" + t.s + "</p>";
+        b.addEventListener("click", function(){
+          trackTabs.querySelectorAll(".track-tab").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active");
+          showTrack(i);
+        });
+        trackTabs.appendChild(b);
+      });
+      function showTrack(i){
+        var t = TRACKS[i];
+        trackPanel.innerHTML = "<h3>" + t.n + "</h3><p>" + t.d + "</p><div class='spec-row'>" +
+          t.specs.map(function(sp){ return "<div class='spec'><span>" + sp[0] + "</span><b>" + sp[1] + "</b></div>"; }).join("") + "</div>";
+        if(!reduced) trackPanel.animate([{opacity:.35},{opacity:1}],{duration:180, easing:"ease-out"});
+      }
+      showTrack(0);
+
+      /* ============ NICHOS ============ */
+      var NICHES = [
+        {n:"Mistérios", fs:"Mistério único aprofundado", f:"Mistério único aprofundado", v:"Grave e misteriosa", d:"Um caso por vídeo, destrinchado até o fim. O formato clássico dos maiores canais dark do mundo.", p:"Um caso sem explicação destrinchado até o fim, toda semana", l:"Número com segredo — “10 MISTÉRIOS do Brasil que NINGUÉM conseguiu resolver”"},
+        {n:"Curiosidades e fatos", fs:"Lista de 10 itens", f:"Lista de 10 itens", v:"Jovem e animada", d:"O formato mãe dos canais de fatos: 10 a 12 minutos, um item a cada ±70 segundos, número do item na tela.", p:"Fatos que você não sabia, um atrás do outro, toda semana", l:"Pergunta com paradoxo — “Por que o peixe morre fora d'água, se o ar tem mais oxigênio?”"},
+        {n:"Ciência explicada", fs:"“Como funciona”", f:"“Como funciona”", v:"Calma e didática", d:"Um mecanismo por vídeo, explicado peça por peça — da geladeira ao buraco negro.", p:"Um mecanismo por vídeo, explicado peça por peça, toda semana", l:"“Como funciona” com paradoxo — “Como a geladeira faz frio se ela esquenta atrás?”"},
+        {n:"Terror", fs:"Compilado semanal", f:"Compilado semanal", v:"Sussurrada", d:"Histórias e registros assustadores em compilado, com a voz baixa segurando o clima.", p:"Histórias de terror e registros assustadores em compilado, toda semana", l:"“Capturado em câmera” — “10 coisas assustadoras capturadas por câmeras de segurança”"},
+        {n:"Espaço", fs:"Experimento mental “E se…?”", f:"Experimento mental “E se…?”", v:"Documentário", d:"Hipóteses espaciais levadas a sério: e se a Lua sumisse, e se o Sol apagasse…", p:"Uma hipótese espacial levada a sério por vídeo, toda semana", l:"Pergunta hipotética — “E se a Terra parasse de girar?”"},
+        {n:"Crimes", fs:"Mistério único aprofundado", f:"Mistério único aprofundado", v:"Feminina marcante", d:"Casos reais contados com rigor de fontes — fato verificado, teoria rotulada como teoria.", p:"Um caso real por vídeo, com fato verificado e teoria rotulada, toda semana", l:"Caso com segredo — “O caso que ninguém conseguiu resolver”"},
+        {n:"História", fs:"Documentário longo com mapas", f:"Documentário longo com mapas", v:"Documentário", d:"Eventos e impérios em formato documentário, com mapas criados por vídeo.", p:"Um evento ou império inteiro por vídeo, com mapas, toda semana", l:"História completa — “A história completa da queda de Roma”"},
+        {n:"Tecnologia", fs:"“Como funciona”", f:"“Como funciona”", v:"Calma e didática", d:"Por dentro das máquinas e dos sistemas que todo mundo usa e ninguém abre.", p:"Por dentro de uma máquina ou sistema por vídeo, toda semana", l:"“Como funciona” com paradoxo — “Como o seu celular sabe onde você está?”"},
+        {n:"Animais e natureza", fs:"Experimento mental", f:"Experimento mental", v:"Documentário", d:"O mundo natural em hipóteses e fatos extremos, um animal ou fenômeno por vídeo.", p:"Um animal ou fenômeno extremo por vídeo, toda semana", l:"“Por que é horrível ser” — “Por que é horrível ser um peixe no fundo do mar?”"},
+        {n:"Geografia", fs:"Mistério único com mapas", f:"Mistério único com mapas", v:"Calma e didática", d:"Lugares que não deveriam existir, fronteiras absurdas e mapas que contam a história.", p:"Um lugar que não deveria existir por vídeo, com mapas, toda semana", l:"Pergunta com por quê — “Por que este país tem este formato?”"},
+        {n:"Dinheiro", fs:"Ascensão e queda", f:"Ascensão e queda", v:"Documentário", d:"Fortunas, golpes e impérios financeiros: como subiram e como desabaram.", p:"Uma fortuna ou um império por vídeo: como subiu e como caiu, toda semana", l:"Ascensão e queda — “Como esta empresa ficou bilionária e quebrou”"},
+        {n:"Mitologia", fs:"História completa longa", f:"História completa longa", v:"Documentário", d:"Mitos inteiros contados como história, com a Jornada do Herói como estrutura.", p:"Um mito inteiro contado como história, toda semana", l:"História completa — “A história completa de Zeus”"},
+        {n:"Psicologia", fs:"Lista de sinais", f:"Lista de sinais", v:"Calma e didática", d:"Comportamento humano em listas de sinais que o espectador reconhece em si mesmo.", p:"Sinais de comportamento que você reconhece em si mesmo, toda semana", l:"Sinais — “7 sinais de que alguém está mentindo para você”"},
+        {n:"Esportes", fs:"História ou ranking esportivo", f:"História de um jogo, de um atleta ou de um time, com dados e gráficos (12–18 min), ou ranking de momentos (8–12 min)", v:"Locutor de rádio", d:"A história por trás do jogo: dados, gráficos e o momento que decidiu tudo.", p:"A história por trás do jogo que todo mundo viu e ninguém entendeu, toda semana", l:"O dia em que — “O dia em que um time perdeu um jogo ganho”"},
+        {n:"Games", fs:"Review ou teoria e lore", f:"Review antes de comprar, denso e direto (8–12 min), ou teoria e lore de um jogo (12–18 min)", v:"Jovem e animada", d:"Teorias, segredos, lore e reviews honestos dos jogos que o público joga.", p:"Teorias, segredos e reviews honestos dos jogos que você joga, toda semana", l:"Antes de comprar — “Este jogo vale o seu dinheiro? Antes de comprar”"},
+        {n:"Comida e culinária", fs:"Receita ou “como funciona”", f:"Receita passo a passo com as mãos em quadro (6–10 min), ou “como funciona” de um prato ou de uma técnica (8–12 min)", v:"Calma e didática", d:"Receitas que funcionam de verdade, com o erro que ninguém conta.", p:"Receitas que funcionam de verdade, com o erro que ninguém te conta, toda semana", l:"O erro que estraga — “O erro que estraga o seu arroz”"},
+        {n:"Carros e máquinas", fs:"“Como funciona” de máquinas", f:"“Como funciona” de um motor ou de uma máquina, com animação e modelo 3D (10–16 min)", v:"Documentário", d:"Motores e máquinas abertos peça por peça, com animação e modelo 3D.", p:"Como funciona cada máquina que move o mundo, explicada peça por peça, toda semana", l:"“Como funciona” com paradoxo — “Como um motor pequeno faz tanta força?”"},
+        {n:"Música", fs:"Ensaio musical", f:"Ensaio sobre uma música, um álbum ou um artista (10–16 min)", v:"Calma e didática", d:"A história por trás da música, do álbum e do artista, faixa por faixa.", p:"A história por trás da música que você ama, contada faixa por faixa, toda semana", l:"Por quê com uma música — “Por que essa música gruda na cabeça?”"},
+        {n:"Profissões e trabalho", fs:"“Como se constrói”", f:"“Como se constrói” uma obra ou “como funciona” uma profissão, documentário com imagens do trabalho (10–16 min)", v:"Documentário", d:"Como se constrói o mundo e como funciona cada profissão por dentro.", p:"Como se constrói o mundo e o que ninguém te conta sobre cada profissão, toda semana", l:"“Como se constrói” — “Como se constrói um túnel sob o mar?”"},
+        {n:"Meio ambiente e clima", fs:"Fenômeno com mapa e dados", f:"Fenômeno explicado com mapa e dados, desastre ou mudança do clima (10–14 min)", v:"Documentário", d:"Fenômenos do planeta explicados com mapas e dados, um por vídeo.", p:"O planeta explicado com mapas e dados, um fenômeno por vídeo, toda semana", l:"Por quê com fenômeno — “Por que o deserto cresce todo ano?”"},
+        {n:"Construção / Engenharia em 3D", fs:"Problema → solução em 3D", f:"Problema → solução passo a passo, em animação 3D low-poly estilo Minecraft", v:"Documentário", d:"Engenharia e construção explicadas passo a passo em animação 3D low-poly estilo Minecraft, no modelo do canal Mano Curioso: o problema aparece e a solução é construída peça por peça.", p:"Como construir e como funciona cada obra, explicado passo a passo em 3D, toda semana", l:"“Como construir…” e “Como funciona…” — “Como construir uma ponte?”"}
+      ];
+      var nicheGrid = document.getElementById("nicheGrid");
+      var nichePanel = document.getElementById("nichePanel");
+      NICHES.forEach(function(x, i){
+        var b = document.createElement("button");
+        b.className = "niche-btn" + (i===1 ? " active" : "");
+        b.innerHTML = x.n + "<span>" + x.fs + "</span>";
+        b.addEventListener("click", function(){
+          nicheGrid.querySelectorAll(".niche-btn").forEach(function(y){ y.classList.remove("active"); });
+          b.classList.add("active");
+          showNiche(i);
+        });
+        nicheGrid.appendChild(b);
+      });
+      function showNiche(i){
+        var x = NICHES[i];
+        nichePanel.innerHTML =
+          "<div class='np np-wide'><span>Nicho</span><b>" + x.n + "</b><p style='margin-top:6px'>" + x.d + "</p></div>" +
+          "<div class='np'><span>Formato mãe</span><b>" + x.f + "</b></div>" +
+          "<div class='np'><span>Promessa</span><p>“" + x.p + "”</p></div>" +
+          "<div class='np'><span>Voz recomendada</span><b>" + x.v + "</b></div>" +
+          "<div class='np'><span>Lógica de título</span><p>" + x.l + "</p></div>";
+        if(!reduced) nichePanel.animate([{opacity:.35},{opacity:1}],{duration:180, easing:"ease-out"});
+      }
+      showNiche(1);
+
+      /* ============ KARAOKE ============ */
+      var kWords = ["Você","sabia","que","a","Lua","está","fugindo","da","Terra","agora","mesmo?"];
+      var kLine = document.getElementById("kLine");
+      kWords.forEach(function(w){
+        var s = document.createElement("span");
+        s.className = "w"; s.textContent = w;
+        kLine.appendChild(s); kLine.appendChild(document.createTextNode(" "));
+      });
+      var kSpans = kLine.querySelectorAll(".w");
+      var ki = 0;
+      if(reduced){ kSpans.forEach(function(s){ s.classList.add("on"); }); }
+      else{
+        setInterval(function(){
+          kSpans.forEach(function(s){ s.classList.remove("on"); });
+          if(ki < kSpans.length){ kSpans[ki].classList.add("on"); ki++; }
+          else { ki = 0; }
+        }, 340);
+      }
+
+      /* ============ FAQ ============ */
+      var FAQS = [
+        {q:"Preciso aparecer ou gravar minha voz?", a:"Não. Canal dark é, por definição, sem rosto: a identidade é a voz fixa de narração, que pode ser sintética gerada pela própria skill (declarada na descrição), humana gravada ou clonada com consentimento. Você aparece só nas aprovações."},
+        {q:"Funciona para TikTok ou só para YouTube?", a:"Para os três: YouTube longo (16:9, 10 a 12 min), YouTube Shorts e TikTok (9:16, 15 a 60 s). A plataforma é perguntada na entrevista e muda tudo: proporção, duração, tamanho do gancho, legenda e o passo de publicação. Cada plataforma segue só a sua especificação no vídeo inteiro."},
+        {q:"Eu não sei nada de edição. Consigo usar?", a:"Consegue — esse é o ponto. Você responde à entrevista, aprova roteiro, storyboard e um clipe de teste, e a skill cuida de animação, narração, legenda e montagem com ffmpeg. Os comandos são frases curtas com $ na frente, e o $help explica todos a qualquer momento."},
+        {q:"Que tipo de vídeo ela produz?", a:"Cinco opções visuais, uma por vídeo, nunca misturadas: realista gerada por IA (a padrão), 3D estilo Pixar por IA para séries com protagonista fixo, 3D low-poly por código no Blender, infográfico 2D por código com diagramas e números, ou imagem estática com zoom."},
+        {q:"As 300 ideias não acabam?", a:"Não. As 300 são o estoque inicial, todas com título e gancho. Toda lista da skill oferece “Quero mais ideias”: são 5 ideias novas por pedido, geradas na hora, sem repetir nada da conversa e nada do registro de ideias já usadas — que o $backup mantém a salvo."},
+        {q:"Canal com voz de IA monetiza?", a:"O selo de IA, sozinho, não desmonetiza. O que a política de 2026 barra é conteúdo genérico, repetitivo ou em massa com template. A skill produz roteiro próprio com fontes, estrutura variada e voz declarada — e o comando $monetizar confere o que falta no seu canal."},
+        {q:"Ela pode errar o nome ou repetir sugestões?", a:"Não por descuido: nomes de canal são verificados no YouTube antes de serem mostrados (nome de canal grande existente é descartado) e registrados em arquivo próprio, para nunca se repetirem entre chats. O mesmo vale para as ideias já mostradas."},
+        {q:"Quanto custa usar?", a:"A skill custa R$20, em pagamento único — sem mensalidade. Você chama no WhatsApp 11 940121453, faz o pagamento e recebe o acesso para copiar a pasta canal_dark_youtube para o diretório de skills do seu agente e ativar com $canal-dark. O custo de produção depende da trilha: a realista e a Pixar usam créditos do gerador de vídeo, enquanto as trilhas 3D e 2D por código rodam localmente, sem crédito, trocando custo por tempo de render."}
+      ];
+      var faqList = document.getElementById("faqList");
+      FAQS.forEach(function(f){
+        var item = document.createElement("div");
+        item.className = "faq-item rv";
+        item.innerHTML =
+          "<button class='faq-q' type='button' aria-expanded='false'>" + f.q +
+          "<span class='arr'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.6'><path d='m6 9 6 6 6-6'/></svg></span></button>" +
+          "<div class='faq-a'><p>" + f.a + "</p></div>";
+        var q = item.querySelector(".faq-q"), a = item.querySelector(".faq-a");
+        q.addEventListener("click", function(){
+          var open = item.classList.toggle("open");
+          q.setAttribute("aria-expanded", open ? "true" : "false");
+          a.style.maxHeight = open ? a.scrollHeight + "px" : "0px";
+        });
+        faqList.appendChild(item);
+        io.observe(item);
+      });
+    })();
+    </script>
+  </body>
+</html>
