@@ -1,0 +1,48 @@
+# notes.md — notas do site da skill Canal Dark
+
+Vitrine da skill Canal Dark no YouTube. Site estático, uma página só.
+
+## Links
+
+- No ar: https://canal-dark-skill-brigueli1.vercel.app
+- Domínio do projeto: https://canal-dark-skill-cyan.vercel.app
+- Repo do site: `Brigueli/canal-dark-skill-site`, branch `teste` (público)
+- Repo da skill: `Brigueli/canal-dark-youtube`, branch `main` (privado)
+- WhatsApp do site: 11 998071503 (`wa.me/5511998071503`)
+
+## Estado atual (04/12/2026)
+
+- Site no ar, na conta nova da Vercel (time `brigueli1`), sem preço e com o
+  botão "Falar no WhatsApp".
+- Skill na versão 2.5.0: 9 nichos novos, trilha filmagem própria, comando
+  `$teste-produto`, 30 estilos de nome, 327 ideias, 70 canais de referência.
+- Arquivos do site: `index.html` (101.957 bytes), `assets/voz/` (26 amostras
+  neutras, voz-01 a voz-26), `assets/media-generation-hero-dark-studio-*.webp`.
+
+## Histórico
+
+- **06/11/2026:** site criado (vitrine da skill).
+- **21/11/2026:** conta velha da Vercel pausada (limite do plano Hobby). O site
+  antigo ficou fora do ar.
+- **04/12/2026 15h40:** site no ar na conta nova (`brigueli1`), deploy de
+  produção pronto, verificado 200.
+- **04/12/2026 15h42–15h48:** preço removido do site. Regra: o site NÃO fala de
+  valor, só apresenta a skill. O botão virou "Falar no WhatsApp".
+- **04/12/2026 15h52:** WhatsApp do site trocado para 11 998071503.
+- **04/12/2026 ~16h:** redesign — Fraunces nos títulos, Inter no texto,
+  JetBrains Mono nos rótulos, fundo quase preto, cantos retos, laranja só em
+  detalhes.
+- **04/12/2026 19h43:** `claude.md` e `notes.md` criados, para continuar o
+  projeto do site no Claude.
+
+## Decisões registradas
+
+- O site não fala de preço (regra de 04/12/2026).
+- Entrega da skill: por colaborador no GitHub ou por ZIP, fora do site.
+- Conta velha da Vercel segue pausada até 21/12/2026; não mexer nela.
+- As 26 amostras de voz do site são neutras. As amostras com a frase do autor
+  ficam só na cópia local da skill, nunca no site nem no repo.
+
+## Pendências
+
+- Nenhuma pendência registrada. Quando surgir, anotar aqui com data.
